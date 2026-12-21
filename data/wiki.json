@@ -1,0 +1,1253 @@
+{
+  "meta": {
+    "version": "1.1",
+    "updated": "2026-12-21",
+    "cityCount": 4,
+    "spotCount": 32,
+    "guideCount": 10
+  },
+  "cityCoords": {
+    "東京": {
+      "lat": 35.6762,
+      "lon": 139.6503
+    },
+    "京都": {
+      "lat": 35.0116,
+      "lon": 135.7681
+    },
+    "大阪": {
+      "lat": 34.6937,
+      "lon": 135.5023
+    },
+    "台北": {
+      "lat": 25.033,
+      "lon": 121.5654
+    }
+  },
+  "cityPhotos": {
+    "東京": "https://upload.wikimedia.org/wikipedia/commons/2/21/Meiji-Jingu-Shrine-01.jpg",
+    "京都": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Kiyomizu-dera_in_Kyoto-r.jpg/800px-Kiyomizu-dera_in_Kyoto-r.jpg",
+    "大阪": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/800px-Osaka_Castle_03bs3200.jpg",
+    "台北": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Taipei_101_2009_amk-EditMylius.jpg"
+  },
+  "spots": [
+    {
+      "id": "tokyo-fukudaya",
+      "city": "東京",
+      "type": "food",
+      "title": "福田屋 蕎麥麵",
+      "area": "東京・澀谷",
+      "tags": [
+        "美食",
+        "慢活咖啡"
+      ],
+      "duration": 60,
+      "cost": 350,
+      "coords": [
+        35.6585,
+        139.698
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Japanese_Zaru_Soba.JPG?width=800",
+      "description": "道玄坂二樓安靜傳統蕎麥麵。",
+      "transport": "JR「澀谷站」步行 4 分鐘"
+    },
+    {
+      "id": "tokyo-ginza",
+      "city": "東京",
+      "type": "spot",
+      "title": "銀座 SIX 商圈",
+      "area": "東京・中央區",
+      "tags": [
+        "慢活咖啡",
+        "地標夜景"
+      ],
+      "duration": 120,
+      "cost": 0,
+      "coords": [
+        35.6696,
+        139.764
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/GINZA_SIX_Teamlab_artwork_2018.jpg?width=800",
+      "description": "旗艦百貨、蔦屋書店與空中花園。",
+      "transport": "銀座線「銀座站」步行 2 分鐘"
+    },
+    {
+      "id": "tokyo-isehiro",
+      "city": "東京",
+      "type": "food",
+      "title": "伊勢廣 炭火燒鳥",
+      "area": "東京・京橋",
+      "tags": [
+        "美食"
+      ],
+      "duration": 75,
+      "cost": 750,
+      "coords": [
+        35.6775,
+        139.7705
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/BEST_YAKITORI_in_local_Japan.jpg?width=800",
+      "description": "百年備長炭火直烤串燒老舖。",
+      "transport": "銀座線「京橋站」步行 2 分鐘"
+    },
+    {
+      "id": "tokyo-kanda-matsuya",
+      "city": "東京",
+      "type": "food",
+      "title": "神田まつや",
+      "area": "東京・神田",
+      "tags": [
+        "美食",
+        "文化景點"
+      ],
+      "duration": 60,
+      "cost": 320,
+      "coords": [
+        35.6955,
+        139.7685
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Soba_Noodles_@Matsuya,_Kanda_(6639277751).jpg?width=800",
+      "description": "明治時期創立木造蕎麥麵老店。",
+      "transport": "「淡路町站」步行 2 分鐘"
+    },
+    {
+      "id": "tokyo-manten",
+      "city": "東京",
+      "type": "food",
+      "title": "まんてん 咖哩飯",
+      "area": "東京・神保町",
+      "tags": [
+        "美食"
+      ],
+      "duration": 45,
+      "cost": 200,
+      "coords": [
+        35.696,
+        139.758
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Japanese_curry_rice_in_Ho_Chi_Minh_City_(23973213292).jpg?width=800",
+      "description": "神保町高 CP 值濃郁日式咖哩。",
+      "transport": "「神保町站」步行 4 分鐘"
+    },
+    {
+      "id": "tokyo-meiji-jingu",
+      "city": "東京",
+      "type": "spot",
+      "title": "明治神宮",
+      "area": "東京・澀谷區",
+      "tags": [
+        "文化景點",
+        "自然景觀",
+        "慢活咖啡"
+      ],
+      "duration": 90,
+      "cost": 0,
+      "coords": [
+        35.672,
+        139.6949
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Meiji-Jingu-Shrine-01.jpg?width=800",
+      "description": "原宿森林神社與清幽參道。",
+      "transport": "JR「原宿站」步行 3 分鐘"
+    },
+    {
+      "id": "tokyo-monja",
+      "city": "東京",
+      "type": "food",
+      "title": "月島もんじゃ もへじ",
+      "area": "東京・月島",
+      "tags": [
+        "美食"
+      ],
+      "duration": 75,
+      "cost": 480,
+      "coords": [
+        35.6645,
+        139.7835
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monjayaki.jpg?width=800",
+      "description": "明太子麻糬起司文字燒名店。",
+      "transport": "「月島站」步行 3 分鐘"
+    },
+    {
+      "id": "tokyo-sensoji",
+      "city": "東京",
+      "type": "spot",
+      "title": "淺草寺",
+      "area": "東京・淺草",
+      "tags": [
+        "文化景點"
+      ],
+      "duration": 90,
+      "cost": 0,
+      "coords": [
+        35.7088,
+        139.7914
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Senso-Ji_Temple_(Unsplash).jpg?width=800",
+      "description": "東京最古老寺院與雷門仲見世通。",
+      "transport": "銀座線「淺草站」步行 5 分鐘"
+    },
+    {
+      "id": "tokyo-shibuya-sky",
+      "city": "東京",
+      "type": "spot",
+      "title": "澀谷 Sky 展望台",
+      "area": "東京・澀谷區",
+      "tags": [
+        "地標夜景"
+      ],
+      "duration": 120,
+      "cost": 550,
+      "coords": [
+        35.6585,
+        139.7013
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shibuya_crossing.jpg?width=800",
+      "description": "360 度露天展望台俯瞰十字路口。",
+      "transport": "JR「澀谷站」直結"
+    },
+    {
+      "id": "tokyo-skytree",
+      "city": "東京",
+      "type": "spot",
+      "title": "東京晴空塔",
+      "area": "東京・墨田區",
+      "tags": [
+        "地標夜景"
+      ],
+      "duration": 120,
+      "cost": 650,
+      "coords": [
+        35.7061,
+        139.8065
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Interior_of_Tokyo_Skytree_1.jpg?width=800",
+      "description": "634m 日本第一高塔與晴空街道商場。",
+      "transport": "半藏門線「押上站」直結"
+    },
+    {
+      "id": "tokyo-teamlab",
+      "city": "東京",
+      "type": "spot",
+      "title": "teamLab Planets TOKYO",
+      "area": "東京・豐洲",
+      "tags": [
+        "數位藝術"
+      ],
+      "duration": 120,
+      "cost": 850,
+      "coords": [
+        35.6491,
+        139.7898
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Teamlab_toyosu.jpg?width=800",
+      "description": "水中與鏡面光影互動美術館。",
+      "transport": "「新豐洲站」步行 1 分鐘"
+    },
+    {
+      "id": "tokyo-tower",
+      "city": "東京",
+      "type": "spot",
+      "title": "東京鐵塔",
+      "area": "東京・港區",
+      "tags": [
+        "地標夜景",
+        "文化景點"
+      ],
+      "duration": 90,
+      "cost": 350,
+      "coords": [
+        35.6586,
+        139.7454
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/TOKYO_TOWER.jpg?width=800",
+      "description": "經典紅白鐵塔與芝公園浪漫夜景。",
+      "transport": "大江戶線「赤羽橋站」步行 5 分鐘"
+    },
+    {
+      "id": "tokyo-tsukiji",
+      "city": "東京",
+      "type": "food",
+      "title": "築地場外市場",
+      "area": "東京・中央區",
+      "tags": [
+        "美食",
+        "文化景點"
+      ],
+      "duration": 90,
+      "cost": 500,
+      "coords": [
+        35.6651,
+        139.7708
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo,_Tsukiji_fish_market_(6172344021).jpg?width=800",
+      "description": "現烤玉子燒、海鮮丼與傳統早市。",
+      "transport": "日比谷線「築地站」步行 3 分鐘"
+    },
+    {
+      "id": "tokyo-ueno-park",
+      "city": "東京",
+      "type": "spot",
+      "title": "上野恩賜公園",
+      "area": "東京・台東區",
+      "tags": [
+        "自然景觀",
+        "慢活咖啡"
+      ],
+      "duration": 90,
+      "cost": 0,
+      "coords": [
+        35.7073,
+        139.7734
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ueno-Park.JPG?width=800",
+      "description": "不忍池與林蔭大道散步。",
+      "transport": "JR「上野站」公園口"
+    },
+    {
+      "id": "kyoto-arashiyama",
+      "city": "京都",
+      "type": "spot",
+      "title": "嵐山竹林與渡月橋",
+      "area": "京都・右京",
+      "tags": [
+        "自然景觀",
+        "慢活咖啡"
+      ],
+      "duration": 150,
+      "cost": 150,
+      "coords": [
+        35.0062,
+        135.6756
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Arashiyama_Bamboo_Grove_(Unsplash).jpg?width=800",
+      "description": "竹林小徑與桂川河畔咖啡。",
+      "transport": "阪急「嵐山站」"
+    },
+    {
+      "id": "kyoto-center-food",
+      "city": "京都",
+      "type": "food",
+      "title": "錦市場美食長廊",
+      "area": "京都・中京",
+      "tags": [
+        "美食"
+      ],
+      "duration": 90,
+      "cost": 450,
+      "coords": [
+        35.0211,
+        135.7539
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nishiki_Market_(7273085706).jpg?width=800",
+      "description": "有頂棚的京都廚房傳統市場。",
+      "transport": "地鐵「四條站」步行 4 分鐘"
+    },
+    {
+      "id": "kyoto-fushimi",
+      "city": "京都",
+      "type": "spot",
+      "title": "伏見稻荷大社",
+      "area": "京都・伏見",
+      "tags": [
+        "文化景點",
+        "自然景觀"
+      ],
+      "duration": 100,
+      "cost": 0,
+      "coords": [
+        34.967,
+        135.7703
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fushimi_Inari_shrines.jpg?width=800",
+      "description": "朱紅千本鳥居與稻荷山步道。",
+      "transport": "JR「稻荷站」出站即達"
+    },
+    {
+      "id": "kyoto-gion",
+      "city": "京都",
+      "type": "spot",
+      "title": "祇園花見小路",
+      "area": "京都・東山",
+      "tags": [
+        "文化景點",
+        "慢活咖啡",
+        "地標夜景"
+      ],
+      "duration": 90,
+      "cost": 0,
+      "coords": [
+        35.0035,
+        135.7751
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/150124_Gion_Kyoto_Japan01s3.jpg?width=800",
+      "description": "町家茶屋街景與八坂神社夜色。",
+      "transport": "京阪「祇園四條站」步行 5 分鐘"
+    },
+    {
+      "id": "kyoto-kinkakuji",
+      "city": "京都",
+      "type": "spot",
+      "title": "金閣寺",
+      "area": "京都・北區",
+      "tags": [
+        "文化景點"
+      ],
+      "duration": 75,
+      "cost": 110,
+      "coords": [
+        35.037,
+        135.7243
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kinkaku-ji.jpg?width=800",
+      "description": "金色舍利殿與鏡湖池庭園。",
+      "transport": "巴士「金閣寺道」"
+    },
+    {
+      "id": "kyoto-kiyomizu",
+      "city": "京都",
+      "type": "spot",
+      "title": "清水寺與二年坂",
+      "area": "京都・東山",
+      "tags": [
+        "文化景點",
+        "慢活咖啡"
+      ],
+      "duration": 120,
+      "cost": 110,
+      "coords": [
+        34.9903,
+        135.7843
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyomizu-dera_in_Kyoto-r.jpg?width=800",
+      "description": "世界遺產清水舞台與石板老街。",
+      "transport": "市營巴士「清水道」步行 10 分鐘"
+    },
+    {
+      "id": "kyoto-nijo",
+      "city": "京都",
+      "type": "spot",
+      "title": "二條城",
+      "area": "京都・中京",
+      "tags": [
+        "文化景點"
+      ],
+      "duration": 90,
+      "cost": 280,
+      "coords": [
+        35.014,
+        135.7485
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Building_of_Honmaru_Palace,_Nij%C5%8D_Castle,_Kyoto_as_seen_from_Fortification_130811_1.jpg?width=800",
+      "description": "江戶幕府世界遺產與鶯聲地板。",
+      "transport": "東西線「二條城前站」直達"
+    },
+    {
+      "id": "osaka-castle",
+      "city": "大阪",
+      "type": "spot",
+      "title": "大阪城天守閣",
+      "area": "大阪・中央區",
+      "tags": [
+        "文化景點",
+        "自然景觀"
+      ],
+      "duration": 120,
+      "cost": 140,
+      "coords": [
+        34.6857,
+        135.5222
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Osaka_Castle_03bs3200.jpg?width=800",
+      "description": "歷史名城博物館與環城公園。",
+      "transport": "「谷町四丁目站」步行 10 分鐘"
+    },
+    {
+      "id": "osaka-dotonbori",
+      "city": "大阪",
+      "type": "food",
+      "title": "道頓堀美食街",
+      "area": "大阪・難波",
+      "tags": [
+        "美食",
+        "地標夜景"
+      ],
+      "duration": 120,
+      "cost": 500,
+      "coords": [
+        34.6685,
+        135.4807
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dotonbori.JPG?width=800",
+      "description": "章魚燒、大阪燒與固力果看板。",
+      "transport": "「難波站」步行 5 分鐘"
+    },
+    {
+      "id": "osaka-kuromon",
+      "city": "大阪",
+      "type": "food",
+      "title": "黑門市場",
+      "area": "大阪・日本橋",
+      "tags": [
+        "美食"
+      ],
+      "duration": 90,
+      "cost": 550,
+      "coords": [
+        34.6646,
+        135.507
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kuromon.jpg?width=800",
+      "description": "大阪人的廚房：現烤海膽干貝和牛串。",
+      "transport": "「日本橋站」步行 3 分鐘"
+    },
+    {
+      "id": "osaka-shinsaibashi",
+      "city": "大阪",
+      "type": "spot",
+      "title": "心齋橋筋商店街",
+      "area": "大阪・中央區",
+      "tags": [
+        "慢活咖啡",
+        "美食"
+      ],
+      "duration": 120,
+      "cost": 0,
+      "coords": [
+        34.6702,
+        135.5
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shinsaibashi.JPG?width=800",
+      "description": "藥妝百貨與甜點雜貨逛街天堂。",
+      "transport": "御堂筋線「心齋橋站」直結"
+    },
+    {
+      "id": "osaka-umeda",
+      "city": "大阪",
+      "type": "spot",
+      "title": "梅田藍天大廈",
+      "area": "大阪・北區",
+      "tags": [
+        "地標夜景"
+      ],
+      "duration": 120,
+      "cost": 420,
+      "coords": [
+        34.6937,
+        135.5022
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Umeda_Sky_Building_(8982747112).jpg?width=800",
+      "description": "360 度空中庭園與地下街。",
+      "transport": "JR「大阪站」步行 7 分鐘"
+    },
+    {
+      "id": "osaka-usj",
+      "city": "大阪",
+      "type": "spot",
+      "title": "日本環球影城 USJ",
+      "area": "大阪・此花區",
+      "tags": [
+        "地標夜景"
+      ],
+      "duration": 360,
+      "cost": 1950,
+      "coords": [
+        34.6645,
+        135.431
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Universal_Studios_Japan.JPG?width=800",
+      "description": "超級任天堂世界與哈利波特園區。",
+      "transport": "JR「環球城站」步行 5 分鐘"
+    },
+    {
+      "id": "taipei-101",
+      "city": "台北",
+      "type": "spot",
+      "title": "台北 101 與信義區",
+      "area": "台北・信義區",
+      "tags": [
+        "地標夜景"
+      ],
+      "duration": 120,
+      "cost": 600,
+      "coords": [
+        25.034,
+        121.565
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Taipei_101_2009_amk-EditMylius.jpg?width=800",
+      "description": "89 樓室內觀景台與百貨商圈。",
+      "transport": "捷運「台北101/世貿站」"
+    },
+    {
+      "id": "taipei-dadaocheng",
+      "city": "台北",
+      "type": "spot",
+      "title": "大稻埕迪化街",
+      "area": "台北・大同區",
+      "tags": [
+        "文化景點",
+        "美食",
+        "慢活咖啡"
+      ],
+      "duration": 150,
+      "cost": 350,
+      "coords": [
+        25.0478,
+        121.5319
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dadaocheng,_Taipei_-_Dadaocheng5123.jpg?width=800",
+      "description": "巴洛克老街咖啡與碼頭夕陽。",
+      "transport": "捷運「大橋頭站」或「北門站」"
+    },
+    {
+      "id": "taipei-jiufen",
+      "city": "台北",
+      "type": "spot",
+      "title": "九份山城老街",
+      "area": "新北・瑞芳",
+      "tags": [
+        "文化景點",
+        "美食",
+        "地標夜景"
+      ],
+      "duration": 180,
+      "cost": 300,
+      "coords": [
+        25.1096,
+        121.8442
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jiufen_Old_Street_(5438682679).jpg?width=800",
+      "description": "紅燈籠階梯茶樓、芋圓與山海夜景。",
+      "transport": "「忠孝復興站」搭 1062 公車直達"
+    },
+    {
+      "id": "taipei-npm",
+      "city": "台北",
+      "type": "spot",
+      "title": "國立故宮博物院",
+      "area": "台北・士林區",
+      "tags": [
+        "文化景點"
+      ],
+      "duration": 150,
+      "cost": 150,
+      "coords": [
+        25.1024,
+        121.5485
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Taiwan%27s_National_Palace_Museum.jpg?width=800",
+      "description": "翠玉白菜、肉形石等中華文物寶庫。",
+      "transport": "捷運「士林站」轉紅 30 公車"
+    },
+    {
+      "id": "taipei-shilin",
+      "city": "台北",
+      "type": "food",
+      "title": "士林夜市",
+      "area": "台北・士林區",
+      "tags": [
+        "美食",
+        "地標夜景"
+      ],
+      "duration": 120,
+      "cost": 350,
+      "coords": [
+        25.0869,
+        121.5254
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Taiwan_Shilin_Night_Market.jpg?width=800",
+      "description": "豪大大雞排、藥燉排骨與夜市遊戲。",
+      "transport": "捷運「劍潭站」步行 3 分鐘"
+    }
+  ],
+  "guides": {
+    "rules": [
+      {
+        "id": "aviation-luggage",
+        "title": "隨身與托運行李規定（含行動電源與電池）",
+        "category": "rules",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "航空規定",
+          "隨身行李",
+          "托運行李",
+          "行動電源",
+          "電池規定"
+        ],
+        "path": "wiki/rules/aviation-luggage.md",
+        "links": [
+          "summer",
+          "winter",
+          "autumn",
+          "japan-entry",
+          "hokkaido-snow",
+          "base-essentials",
+          "retrospective"
+        ],
+        "checklistItems": [],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **適用對象**：搭乘國際線航班往返日本之旅客（含傳統航空與廉價航空 LCC）。\n> **最後更新日期**：2026-12-21（目前為骨架初版，**尚待查證各航空最新公告**）\n\n> [!WARNING]\n> 本頁為 Compile-not-RAG 骨架檔，刻意不預填未經查證的過期數值。由於各國航空主管機關與個別航空公司對行動電源／鋰電池的規範近年頻繁收緊，請將官方公告存入 `raw/` 後再增量編譯至此。"
+          },
+          {
+            "heading": "1. 行動電源與備用鋰電池（重點專區）",
+            "content": "- **核心原則（隨身 vs 托運）**：_待查證（依民航局與各航空公司最新公告確認是否一律禁托運）_\n- **Wh / mAh 標示與容量換算欄位**：\n  - 機身標示要求（模糊／磨損無標示是否拒載）：_待查證_\n  - 換算公式參考：$Wh = \\frac{mAh \\times V}{1000}$（填寫時務必確認電池額定電壓 `V`）\n  - 各容量級距限制（例如常見 ≤100Wh、100–160Wh 申報、>160Wh 禁帶等）：_待查證最新門檻與顆數上限_\n- **機上使用／存放位置限制**：\n  - 能否放置於上方置物櫃（Overhead Bin）或必須隨身／置於前方座椅下方：_待查證各航空公告_\n  - 飛行期間能否使用行動電源充電或為行動電源充電：_待查證各航空公告_\n- **絕緣與保護包裝**：_待查證（例如獨立夾鏈袋、端子貼膠帶）_\n- **差異提醒（航空／航線差異）**：\n  - 不同航空公司（如華航、長榮、星宇、虎航、樂桃、日航、全日空等）對顆數、機上充電與收納位置之內規不同，**出發前務必核對實際搭乘航司與代碼共享實際承運商之最新公告**。"
+          },
+          {
+            "heading": "2. 其他含電池電子產品",
+            "content": "- **筆電、相機電池、藍牙耳機、手持風扇**：_待查證（對應 [[summer]] 手持風扇、[[winter]] 電熱類用品）_\n- **無線離子夾／捲髮棒（內建可拆卸 vs 不可拆卸鋰電池／瓦斯型）**：_待查證（日本機場安檢常見踩雷重點）_\n- **加熱式保暖用品／充電式暖手寶**：_待查證（參閱 [[winter]]）_"
+          },
+          {
+            "heading": "3. 液體、凝膠與噴霧（LAGs）",
+            "content": "- **隨身行李 100ml 原則與透明夾鏈袋規格**：_待查證（包含出發機場與日本回程機場是否有差異）_\n- **保養品、防曬乳、隱形眼鏡藥水、保濕噴霧**：_待查證（對應 [[summer]] 防曬、[[winter]] / [[autumn]] 保濕）_\n- **免稅液體（酒類、化妝水）轉機與包裝提醒**：_待查證（參閱 [[japan-entry]]）_\n- **噴霧罐（壓縮氣體／防蚊液／定型噴霧）隨身與托運上限**：_待查證_"
+          },
+          {
+            "heading": "4. 常見踩雷物品清單",
+            "content": "- **刀具與利器（剪刀、指甲剪、修眉刀、美工刀）**：_待查證刀刃長度與隨身／托運規定_\n- **刮鬍刀（拋棄式／安全刮鬍刀／電動刮鬍刀／替換刀片）**：_待查證_\n- **暖暖包（拋棄式鐵粉暖暖包 vs 充電式暖手寶）**：_待查證（對應 [[winter]] 與 [[hokkaido-snow]]；部分安檢會依發熱原理與數量詢問）_\n- **打火機、火柴、雨傘尖頭／自動傘、自拍棒／腳架（管徑與收折長度）**：_待查證（日本機場安檢常見差異）_\n- **布丁、果凍、味噌、辣油、咖哩塊等半液體伴手禮**：_待查證_"
+          },
+          {
+            "heading": "5. 航空差異紀錄區（供後續 Ingest 增補）",
+            "content": "- _範例格式：`YYYY-MM-DD | 航空公司名稱 | 變更項目（行動電源／液體／重量／件數） | 來源檔名`_"
+          },
+          {
+            "heading": "6. 相關連結",
+            "content": "- [[japan-entry]]：日本入境、免稅與檢疫規範\n- [[base-essentials]]：充電線材、行動電源與基礎打包清單\n- [[winter]]：冬季暖暖包、充電式保暖小物注意\n- [[summer]]：防曬噴霧、手持風扇電池注意\n- [[hokkaido-snow]]：雪地器材、冰爪等托運提醒\n- [[retrospective]]：歷次安檢被攔／踩雷紀錄"
+          }
+        ],
+        "applies_to": "搭乘國際線航班往返日本之旅客（各航空公司與出發／回程機場安檢規範可能更嚴格）",
+        "status": "needs-check"
+      },
+      {
+        "id": "japan-entry",
+        "title": "日本入境規定與海關申報",
+        "category": "rules",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "入境規定",
+          "海關申報"
+        ],
+        "path": "wiki/rules/japan-entry.md",
+        "links": [
+          "base-essentials",
+          "aviation-luggage",
+          "retrospective"
+        ],
+        "checklistItems": [],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **適用對象**：持外國護照入境日本之短期停留旅客（若為台灣護照、持有在留卡、或符合特殊免簽／簽證條件，請以最新官方公告為準）。\n> **最後更新日期**：2026-12-21（目前為骨架初版，**尚待查證並匯入最新官方來源**）\n\n> [!WARNING]\n> 本頁為 Compile-not-RAG 骨架檔，刻意不預填未經查證的具體金額、效期或法規細節。請將日本出入國在留管理廳、日本海關（税関）、Visit Japan Web 或外交部最新公告存入 `raw/` 後，再增量編譯至此。"
+          },
+          {
+            "heading": "1. 護照與簽證資格",
+            "content": "- **護照效期要求**：_待查證（註明官方規定與航空公司實務差異）_\n- **免簽／電子簽／停留天數**：_待查證（依護照國籍分別條列）_\n- **差異提醒**：\n  - 不同國籍或護照類型（一般／外交／公務）規定可能不同。\n  - 轉機是否需入境領行李、重新託運，依機場與聯程／非聯程機票而異。"
+          },
+          {
+            "heading": "2. Visit Japan Web 填寫重點",
+            "content": "- **官方入口與帳號準備**：_待查證（避免誤入非官方代辦網站）_\n- **需填寫區塊**：\n  - 入境審查準備（基本資料、住宿地址與聯絡方式）\n  - 海關申報準備（QR Code 產出與使用流程）\n  - 免稅 QR Code（是否仍適用／制度異動狀態）：_待查證_\n- **同行家人／未成年填寫差異**：_待查證_\n- **離線備援**：建議事先截圖 QR Code 或列印紙本，避免抵達時無網路（參閱 [[base-essentials]]）。"
+          },
+          {
+            "heading": "3. 免稅制度與海關申報注意事項",
+            "content": "- **免稅對象、門檻與退稅流程變更**：_待查證（留意日本國稅廳最新年度稅制修正）_\n- **隨身攜帶現金／外幣申報門檻**：_待查證_\n- **免稅額度與應申報品項（菸酒、精品等）**：_待查證_\n- **差異提醒**：\n  - 入境日本海關規定與**返國入境台灣／本國海關規定**不同，請分開核對。\n  - 各航空公司對於免稅品袋與随身行李件數合併計算之規定不一，請並閱 [[aviation-luggage]]。"
+          },
+          {
+            "heading": "4. 違禁品與動植物檢疫限制",
+            "content": "- **全面禁止攜入品項**：_待查證_\n- **肉類／生鮮／蔬果檢疫（日本與返國雙向）**：_待查證_\n- **處方藥、成藥與含特殊成分藥品限制**：_待查證（與 [[base-essentials]] 常備藥清單交叉核對）_\n- **差異提醒**：\n  - 感冒藥、止痛藥或處方藥在不同國家之管制成分清單不同，出發前應依官方成分表核對並視需要準備英文診斷證明／處方箋。"
+          },
+          {
+            "heading": "5. 相關連結",
+            "content": "- [[aviation-luggage]]：隨身與托運行李、液體與電池規範\n- [[base-essentials]]：護照、證件備份與常備藥基礎清單\n- [[retrospective]]：歷次入境／通關實戰回饋"
+          }
+        ],
+        "applies_to": "持外國護照入境日本之短期停留旅客（實際規定依國籍／居留資格而異）",
+        "status": "needs-check"
+      }
+    ],
+    "packingBase": [
+      {
+        "id": "base-essentials",
+        "title": "基礎必帶清單（不分季節）",
+        "category": "packing",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "打包清單",
+          "基礎必帶"
+        ],
+        "path": "wiki/packing/base-essentials.md",
+        "links": [
+          "japan-entry",
+          "aviation-luggage",
+          "urban-walking",
+          "spring",
+          "summer",
+          "autumn",
+          "winter",
+          "hokkaido-snow",
+          "retrospective"
+        ],
+        "checklistItems": [
+          "護照正本（效期確認詳見 japan-entry）",
+          "簽證／Visit Japan Web QR Code 截圖與紙本備份（見 japan-entry）",
+          "電子機票與住宿預訂確認單（離線 PDF／截圖）",
+          "旅遊平安險與不便險保單（含緊急救援電話）",
+          "駕照正本與日文譯本／國際駕照（僅自駕需求時攜帶）",
+          "證件影本與備用證件照（與正本分開放）",
+          "日圓現金（小額鈔票與零錢，搭配零錢包方便神社／拉麵投幣機）",
+          "台灣信用卡（至少 2 張不同發卡組織，確認海外刷卡通知與回饋條件）",
+          "開通海外提款功能之金融卡（備用緊急領現）",
+          "交通 IC 卡（Suica / PASMO / ICOCA 實體卡或手機錢包版確認）",
+          "可退稅確認用護照套（方便每日隨身取出）",
+          "eSIM（確認手機支援且出發前設定完成）或實體 SIM 卡＋退卡針／Wi-Fi 分享器",
+          "離線地圖下載（Google Maps 指定區域）",
+          "常用 App 預先安裝與登入（交通轉乘、翻譯、行動支付、航司 App）",
+          "手機充電線、手錶／耳機專用線",
+          "多孔快充頭（確認支援 100V–240V 國際電壓；日本為雙扁插頭）",
+          "行動電源（務必確認 Wh/mAh 標示與隨身規定，詳見 aviation-luggage）",
+          "備用電池絕緣夾鏈袋（見 aviation-luggage）",
+          "延長線／萬國轉接頭（依住宿插座數量與個人電器需求）",
+          "個人處方藥（保留原包裝＋英文藥單／診斷證明；管制成分請先核對 japan-entry）",
+          "腸胃藥、止痛／退燒藥、過敏藥、暈車藥",
+          "OK 繃、防磨腳貼／水泡貼（若為暴走行程可並閱 urban-walking）",
+          "隨身衛生紙、濕紙巾、乾洗手（部分日本公廁無擦手紙）",
+          "牙刷／牙膏與基本盥洗旅行組（確認容量符合 aviation-luggage）",
+          "折疊購物袋（日本超商／藥妝購物袋多需付費）"
+        ],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **適用範圍**：不論春、夏、秋、冬或前往哪個日本城市，每次出發皆應先完成本清單，再疊加對應的季節模組與區域模組。\n> **最後更新日期**：2026-12-21"
+          },
+          {
+            "heading": "1. 證件與重要文件",
+            "content": "- [ ] 護照正本（效期確認詳見 [[japan-entry]]）\n- [ ] 簽證／Visit Japan Web QR Code 截圖與紙本備份（見 [[japan-entry]]）\n- [ ] 電子機票與住宿預訂確認單（離線 PDF／截圖）\n- [ ] 旅遊平安險與不便險保單（含緊急救援電話）\n- [ ] 駕照正本與日文譯本／國際駕照（僅自駕需求時攜帶）\n- [ ] 證件影本與備用證件照（與正本分開放）"
+          },
+          {
+            "heading": "2. 金融卡、現金與 IC 卡",
+            "content": "- [ ] 日圓現金（小額鈔票與零錢，搭配零錢包方便神社／拉麵投幣機）\n- [ ] 台灣信用卡（至少 2 張不同發卡組織，確認海外刷卡通知與回饋條件）\n- [ ] 開通海外提款功能之金融卡（備用緊急領現）\n- [ ] 交通 IC 卡（Suica / PASMO / ICOCA 實體卡或手機錢包版確認）\n- [ ] 可退稅確認用護照套（方便每日隨身取出）"
+          },
+          {
+            "heading": "3. 網路與通訊",
+            "content": "- [ ] eSIM（確認手機支援且出發前設定完成）或實體 SIM 卡＋退卡針／Wi-Fi 分享器\n- [ ] 離線地圖下載（Google Maps 指定區域）\n- [ ] 常用 App 預先安裝與登入（交通轉乘、翻譯、行動支付、航司 App）"
+          },
+          {
+            "heading": "4. 充電與轉接配件",
+            "content": "- [ ] 手機充電線、手錶／耳機專用線\n- [ ] 多孔快充頭（確認支援 100V–240V 國際電壓；日本為雙扁插頭）\n- [ ] 行動電源（**務必確認 Wh/mAh 標示與隨身規定**，詳見 [[aviation-luggage]]）\n- [ ] 備用電池絕緣夾鏈袋（見 [[aviation-luggage]]）\n- [ ] 延長線／萬國轉接頭（依住宿插座數量與個人電器需求）"
+          },
+          {
+            "heading": "5. 常備藥與個人衛生",
+            "content": "- [ ] 個人處方藥（保留原包裝＋英文藥單／診斷證明；管制成分請先核對 [[japan-entry]]）\n- [ ] 腸胃藥、止痛／退燒藥、過敏藥、暈車藥\n- [ ] OK 繃、防磨腳貼／水泡貼（若為暴走行程可並閱 [[urban-walking]]）\n- [ ] 隨身衛生紙、濕紙巾、乾洗手（部分日本公廁無擦手紙）\n- [ ] 牙刷／牙膏與基本盥洗旅行組（確認容量符合 [[aviation-luggage]]）\n- [ ] 折疊購物袋（日本超商／藥妝購物袋多需付費）"
+          },
+          {
+            "heading": "6. 疊加模組導引",
+            "content": "- **依季節疊加**：[[spring]] ｜ [[summer]] ｜ [[autumn]] ｜ [[winter]]\n- **依區域／行程型態疊加**：[[hokkaido-snow]] ｜ [[urban-walking]]\n- **出發前必複習**：[[retrospective]]（歷次「每次必忘」「帶了沒用到」「當地買更划算」）"
+          }
+        ]
+      }
+    ],
+    "packingSeasons": [
+      {
+        "id": "spring",
+        "title": "春季打包模組（日本）",
+        "category": "packing-season",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "打包清單",
+          "春季"
+        ],
+        "path": "wiki/packing/seasons/spring.md",
+        "links": [
+          "base-essentials",
+          "東京",
+          "京都",
+          "大阪",
+          "aviation-luggage",
+          "japan-entry",
+          "urban-walking",
+          "retrospective"
+        ],
+        "checklistItems": [
+          "輕量折疊傘（晴雨兩用佳；攜帶／尖頭注意事項見 aviation-luggage）",
+          "口罩、抗過敏眼藥水／鼻噴劑（花粉季防護；藥品攜帶請確認 japan-entry）",
+          "保濕護唇膏、隨身護手霜（換季乾燥）",
+          "輕薄圍巾或絲巾（早晚調節體溫）",
+          "備用薄暖暖包（3 月初或山區夜間偏冷時，規範見 aviation-luggage）"
+        ],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **參考月份**：3–5 月（各地區桜前線與南北緯度溫差大，出發前務必核對實際城市預報）\n> **基礎前置**：先完成 [[base-essentials]]"
+          },
+          {
+            "heading": "1. 氣溫區間與天氣特徵",
+            "content": "- **參考氣溫區間**：_待依實際目的地區域（如 [[東京]]、[[京都]]、[[大阪]] 或北海道）補充實測區間_\n- **天氣重點**：日夜溫差明顯、偶有春雨與強風、花粉季敏感者需特別防護。"
+          },
+          {
+            "heading": "2. 洋蔥式穿搭原則",
+            "content": "- **內層（透氣）**：長袖棉質／薄款發熱衣或排汗上衣\n- **中層（彈性保暖）**：針織衫、大學 T、薄開襟外套或羽絨背心\n- **外層（防風防潑水）**：風衣、薄羽絨或防潑水外套（早晚賞櫻／吹風必備）\n- **下半身**：長褲／彈性褲裝；裙裝建議搭配薄褲襪"
+          },
+          {
+            "heading": "3. 季節必備小物",
+            "content": "- [ ] 輕量折疊傘（晴雨兩用佳；攜帶／尖頭注意事項見 [[aviation-luggage]]）\n- [ ] 口罩、抗過敏眼藥水／鼻噴劑（花粉季防護；藥品攜帶請確認 [[japan-entry]]）\n- [ ] 保濕護唇膏、隨身護手霜（換季乾燥）\n- [ ] 輕薄圍巾或絲巾（早晚調節體溫）\n- [ ] 備用薄暖暖包（3 月初或山區夜間偏冷時，規範見 [[aviation-luggage]]）"
+          },
+          {
+            "heading": "4. 相關連結",
+            "content": "- [[base-essentials]]：基礎必帶清單\n- [[urban-walking]]：賞櫻／市區大量步行裝備\n- [[aviation-luggage]]：雨傘、暖暖包與藥品／液體規定\n- [[retrospective]]：回國後補充春季實穿心得"
+          }
+        ],
+        "season": "spring"
+      },
+      {
+        "id": "summer",
+        "title": "夏季打包模組（日本）",
+        "category": "packing-season",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "打包清單",
+          "夏季"
+        ],
+        "path": "wiki/packing/seasons/summer.md",
+        "links": [
+          "base-essentials",
+          "東京",
+          "京都",
+          "大阪",
+          "urban-walking",
+          "aviation-luggage",
+          "retrospective"
+        ],
+        "checklistItems": [
+          "晴雨兩用抗 UV 折疊傘（梅雨＋烈日防曬雙用）",
+          "防曬乳／防曬噴霧（隨身 100ml 與噴霧罐限制詳見 aviation-luggage）",
+          "太陽眼鏡、遮陽帽",
+          "手持小風扇（內建鋰電池隨身／托運規定詳見 aviation-luggage）",
+          "涼感濕紙巾／止汗劑／降溫噴霧（可考慮現地購入，參考 retrospective「當地買反而更划算」）",
+          "電解質粉或鹽糖（預防中暑）",
+          "簡易防水鞋套或備用襪（梅雨季備用）"
+        ],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **參考月份**：6–8 月（6 月中至 7 月初常見梅雨季，7–8 月高溫悶熱與午後陣雨／颱風風險）\n> **基礎前置**：先完成 [[base-essentials]]"
+          },
+          {
+            "heading": "1. 氣溫區間與天氣特徵",
+            "content": "- **參考氣溫區間**：_待依實際目的地區域（如 [[東京]]、[[京都]]、[[大阪]]）補充實測區間_\n- **天氣重點**：高溫高濕、體感溫度高、室內外冷氣溫差大，另有梅雨與防曬需求。"
+          },
+          {
+            "heading": "2. 穿搭原則（透氣排汗＋室內冷氣備件）",
+            "content": "- **上衣**：吸濕排汗涼感短袖、透氣麻質或速乾機能衣\n- **防曬／冷氣外層**：UV 防曬薄外套或長袖襯衫（兼顧室外防曬與電車／百貨冷氣）\n- **下半身**：透氣短褲、寬褲或速乾長褲（寺社參拜場合留意服裝禮儀）\n- **鞋襪**：透氣好走運動鞋或涼鞋（大量步行參閱 [[urban-walking]]）"
+          },
+          {
+            "heading": "3. 季節必備小物",
+            "content": "- [ ] 晴雨兩用抗 UV 折疊傘（梅雨＋烈日防曬雙用）\n- [ ] 防曬乳／防曬噴霧（**隨身 100ml 與噴霧罐限制詳見 [[aviation-luggage]]**）\n- [ ] 太陽眼鏡、遮陽帽\n- [ ] 手持小風扇（**內建鋰電池隨身／托運規定詳見 [[aviation-luggage]]**）\n- [ ] 涼感濕紙巾／止汗劑／降溫噴霧（可考慮現地購入，參考 [[retrospective]]「當地買反而更划算」）\n- [ ] 電解質粉或鹽糖（預防中暑）\n- [ ] 簡易防水鞋套或備用襪（梅雨季備用）"
+          },
+          {
+            "heading": "4. 相關連結",
+            "content": "- [[base-essentials]]：基礎必帶清單\n- [[urban-walking]]：高溫暴走行程配速與防磨裝備\n- [[aviation-luggage]]：防曬噴霧、手持風扇鋰電池與液體規定\n- [[retrospective]]：回國後補充夏季實穿與現地採購心得"
+          }
+        ],
+        "season": "summer"
+      },
+      {
+        "id": "autumn",
+        "title": "秋季打包模組（日本）",
+        "category": "packing-season",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "打包清單",
+          "秋季"
+        ],
+        "path": "wiki/packing/seasons/autumn.md",
+        "links": [
+          "base-essentials",
+          "京都",
+          "東京",
+          "aviation-luggage",
+          "urban-walking",
+          "retrospective"
+        ],
+        "checklistItems": [
+          "輕量折疊傘（9–10 月防陣雨與秋雨）",
+          "保濕護唇膏、護手霜、旅行用保濕乳液（液體隨身 100ml 限制見 aviation-luggage）",
+          "薄款暖暖包（11 月中下旬或山區夜遊備用，攜帶規定見 aviation-luggage）",
+          "防風帽或太陽眼鏡（戶外賞楓防曬防風）",
+          "輕量收納袋（白天脫下外套後好收納）"
+        ],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **參考月份**：9–11 月（9 月仍可能殘暑偏熱，10–11 月轉涼舒適、山區賞楓早晚偏冷）\n> **基礎前置**：先完成 [[base-essentials]]"
+          },
+          {
+            "heading": "1. 氣溫區間與天氣特徵",
+            "content": "- **參考氣溫區間**：_待依實際目的地區域（如 [[京都]] 賞楓、[[東京]] 銀杏）補充實測區間_\n- **天氣重點**：早秋偏熱與颱風尾風險、深秋乾燥且日夜溫差擴大、夜間賞楓體感偏冷。"
+          },
+          {
+            "heading": "2. 洋蔥式穿搭原則",
+            "content": "- **內層**：短袖或透氣薄長袖（9 月至 10 月上旬仍可能白天流汗）\n- **中層**：薄針織、衛衣或法蘭絨襯衫\n- **外層**：風衣、西裝外套、輕羽絨或防風夾克（方便白天收進包包）\n- **配件**：薄圍巾／披肩（11 月夜間點燈賞楓非常實用）"
+          },
+          {
+            "heading": "3. 季節必備小物",
+            "content": "- [ ] 輕量折疊傘（9–10 月防陣雨與秋雨）\n- [ ] 保濕護唇膏、護手霜、旅行用保濕乳液（**液體隨身 100ml 限制見 [[aviation-luggage]]**）\n- [ ] 薄款暖暖包（11 月中下旬或山區夜遊備用，攜帶規定見 [[aviation-luggage]]）\n- [ ] 防風帽或太陽眼鏡（戶外賞楓防曬防風）\n- [ ] 輕量收納袋（白天脫下外套後好收納）"
+          },
+          {
+            "heading": "4. 相關連結",
+            "content": "- [[base-essentials]]：基礎必帶清單\n- [[urban-walking]]：賞楓寺社與市區長距離步行裝備\n- [[aviation-luggage]]：保濕液體、暖暖包與折疊傘規定\n- [[retrospective]]：回國後補充秋季實穿心得"
+          }
+        ],
+        "season": "autumn"
+      },
+      {
+        "id": "winter",
+        "title": "冬季打包模組（日本）",
+        "category": "packing-season",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "打包清單",
+          "冬季"
+        ],
+        "path": "wiki/packing/seasons/winter.md",
+        "links": [
+          "base-essentials",
+          "hokkaido-snow",
+          "aviation-luggage",
+          "retrospective",
+          "urban-walking"
+        ],
+        "checklistItems": [
+          "暖暖包（貼式／握式，攜帶／托運／發熱規定務必核對 aviation-luggage；若需大量使用也可先查 retrospective 評估當地藥妝購買）",
+          "充電式暖手寶／電熱背心電池（屬鋰電池類，隨身與 Wh 標示限制務必核對 aviation-luggage）",
+          "高保濕護唇膏、護手霜、身體乳與保濕噴霧（液體隨身 100ml 與噴霧規定見 aviation-luggage）",
+          "毛帽／耳罩、觸控手套、保暖圍巾（減少冷風直吹）",
+          "靜電消除小物或保濕噴霧（冬季門把靜電常見）",
+          "折疊傘（冬雨或濕雪備用）",
+          "真空壓縮袋／收納袋（節省厚衣物行李空間）"
+        ],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **參考月份**：12–2 月（本州都會乾燥寒冷；北海道／東北／北陸進入積雪與負溫環境）\n> **基礎前置**：先完成 [[base-essentials]]"
+          },
+          {
+            "heading": "1. 氣溫區間與天氣特徵",
+            "content": "- **參考氣溫區間**：_待依實際目的地區域（都會區 vs 雪地）補充實測區間_\n- **天氣重點**：室外乾冷刺骨、但電車與百貨暖氣強勁（室內外溫差大，**忌穿過厚無法脫的單層衣物**）；空氣極為乾燥易靜電與乾裂。"
+          },
+          {
+            "heading": "2. 洋蔥式穿搭原則（對應室內暖氣）",
+            "content": "- **內層（貼身排汗／保暖）**：發熱衣（避免太厚導致進室內流汗著涼；雪地版請並閱 [[hokkaido-snow]]）\n- **中層（蓄熱好穿脫）**：刷毛衣、毛衣、針織衫或內搭輕羽絨背心\n- **外層（防風抗寒）**：羽絨外套、長版羊毛大衣或防風防水外套\n- **下半身**：防風長褲／刷毛褲（必要時內搭發熱褲）\n- **鞋襪**：厚襪與包覆性佳且防滑的鞋款（積雪路面請見 [[hokkaido-snow]]）"
+          },
+          {
+            "heading": "3. 季節必備小物",
+            "content": "- [ ] **暖暖包**（貼式／握式，**攜帶／托運／發熱規定務必核對 [[aviation-luggage]]**；若需大量使用也可先查 [[retrospective]] 評估當地藥妝購買）\n- [ ] **充電式暖手寶／電熱背心電池**（**屬鋰電池類，隨身與 Wh 標示限制務必核對 [[aviation-luggage]]**）\n- [ ] 高保濕護唇膏、護手霜、身體乳與保濕噴霧（**液體隨身 100ml 與噴霧規定見 [[aviation-luggage]]**）\n- [ ] 毛帽／耳罩、觸控手套、保暖圍巾（減少冷風直吹）\n- [ ] 靜電消除小物或保濕噴霧（冬季門把靜電常見）\n- [ ] 折疊傘（冬雨或濕雪備用）\n- [ ] 真空壓縮袋／收納袋（節省厚衣物行李空間）"
+          },
+          {
+            "heading": "4. 依區域延伸疊加",
+            "content": "- 若前往北海道、東北、合掌村、藏王等積雪區域 → **務必疊加 [[hokkaido-snow]]**\n- 若以東京／京都／大阪都會逛街與夜景為主 → **並閱 [[urban-walking]]**"
+          },
+          {
+            "heading": "5. 相關連結",
+            "content": "- [[hokkaido-snow]]：雪地防水防滑與極寒裝備\n- [[urban-walking]]：都會冬日步行與穿脫便利建議\n- [[aviation-luggage]]：暖暖包、充電式暖手寶／電池與保濕噴霧規定\n- [[base-essentials]]：基礎必帶清單\n- [[retrospective]]：歷次冬季實穿回饋"
+          }
+        ],
+        "season": "winter"
+      }
+    ],
+    "packingRegions": [
+      {
+        "id": "hokkaido-snow",
+        "title": "北海道與雪地裝備模組",
+        "category": "packing-region",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "打包清單",
+          "北海道",
+          "雪地裝備"
+        ],
+        "path": "wiki/packing/regions/hokkaido-snow.md",
+        "links": [
+          "base-essentials",
+          "winter",
+          "aviation-luggage",
+          "retrospective"
+        ],
+        "checklistItems": [
+          "防水防滑雪靴（中高筒佳，防雪灌入；注意鞋底深紋止滑設計）",
+          "簡易冰爪／鞋底防滑套（金屬釘爪類之托運與隨身安檢規定請先核對 aviation-luggage；進入便利商店／百貨前記得取下避免刮傷地板與打滑）",
+          "美麗諾羊毛厚襪或保暖機能襪（多備 1–2 雙防止濕透）",
+          "防水噴霧（若行李攜帶屬高壓噴霧，規定見 aviation-luggage，或評估當地購入）",
+          "防風防水外套（Gore-Tex 或雪衣材質，防止雪融化弄濕羽毛）",
+          "防風防水長褲（長時間戶外玩雪／看雪祭必備）",
+          "防水保暖手套（內搭可觸控薄手套方便滑手機拍照）",
+          "可遮耳毛帽／防風脖圍",
+          "太陽眼鏡／護目鏡（雪地反光強烈，預防雪盲）",
+          "手機／相機備用電池（低溫耗電快，所有備用鋰電池與行動電源攜帶規定詳見 aviation-luggage）",
+          "貼身放置手機與備用電池的小袋（可利用體溫減緩掉電）",
+          "暖暖包（鞋底專用／手握式，攜帶規定見 aviation-luggage；切勿直接貼皮膚或緊貼手機電池以防低溫燙傷與過熱）",
+          "拭鏡布／防霧紙（室內外溫差極大易起霧）"
+        ],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **適用情境**：冬季前往北海道、東北、北陸（如白川鄉／金澤／長野）等積雪、結冰（black ice）與零下低溫區域。\n> **建議搭配**：[[base-essentials]] ＋ [[winter]]"
+          },
+          {
+            "heading": "1. 足部防水與防滑（最重要）",
+            "content": "- [ ] 防水防滑雪靴（中高筒佳，防雪灌入；注意鞋底深紋止滑設計）\n- [ ] **簡易冰爪／鞋底防滑套**（金屬釘爪類之**托運與隨身安檢規定請先核對 [[aviation-luggage]]**；進入便利商店／百貨前記得取下避免刮傷地板與打滑）\n- [ ] 美麗諾羊毛厚襪或保暖機能襪（多備 1–2 雙防止濕透）\n- [ ] 防水噴霧（若行李攜帶屬高壓噴霧，**規定見 [[aviation-luggage]]**，或評估當地購入）"
+          },
+          {
+            "heading": "2. 防風防水外層與配件",
+            "content": "- [ ] 防風防水外套（Gore-Tex 或雪衣材質，防止雪融化弄濕羽毛）\n- [ ] 防風防水長褲（長時間戶外玩雪／看雪祭必備）\n- [ ] 防水保暖手套（內搭可觸控薄手套方便滑手機拍照）\n- [ ] 可遮耳毛帽／防風脖圍\n- [ ] 太陽眼鏡／護目鏡（雪地反光強烈，預防雪盲）"
+          },
+          {
+            "heading": "3. 低溫電子設備與電池防護",
+            "content": "- [ ] 手機／相機備用電池（**低溫耗電快，所有備用鋰電池與行動電源攜帶規定詳見 [[aviation-luggage]]**）\n- [ ] 貼身放置手機與備用電池的小袋（可利用體溫減緩掉電）\n- [ ] 暖暖包（鞋底專用／手握式，攜帶規定見 [[aviation-luggage]]；切勿直接貼皮膚或緊貼手機電池以防低溫燙傷與過熱）\n- [ ] 拭鏡布／防霧紙（室內外溫差極大易起霧）"
+          },
+          {
+            "heading": "4. 行李移動與安全提醒",
+            "content": "- 行李箱輪子在厚雪路面難拖行：建議選擇萬向大輪並預留雙手拿取平衡空間，避免邊走邊滑手機。\n- 結冰路口請採小步重心向前的企鵝步走法。"
+          },
+          {
+            "heading": "5. 相關連結",
+            "content": "- [[winter]]：冬季洋蔥式穿搭基礎\n- [[aviation-luggage]]：冰爪、防水噴霧、暖暖包與鋰電池規範\n- [[base-essentials]]：基礎必帶清單\n- [[retrospective]]：回國後紀錄哪些雪地裝備可現地買／根本沒用到"
+          }
+        ],
+        "region": "北海道・東北・北陸雪地"
+      },
+      {
+        "id": "urban-walking",
+        "title": "都會暴走行程裝備模組",
+        "category": "packing-region",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "打包清單",
+          "都會行程",
+          "暴走"
+        ],
+        "path": "wiki/packing/regions/urban-walking.md",
+        "links": [
+          "東京",
+          "京都",
+          "大阪",
+          "台北",
+          "base-essentials",
+          "spring",
+          "summer",
+          "autumn",
+          "winter",
+          "retrospective",
+          "aviation-luggage"
+        ],
+        "checklistItems": [
+          "已經穿軟磨合過的避震運動鞋（避免穿全新未磨合鞋款；空間允許建議帶 2 雙輪替）",
+          "加厚機能運動襪／五指襪（減少腳趾摩擦起水泡）",
+          "防磨腳貼／水泡貼／彈性繃帶",
+          "休足時間或舒緩貼布（可列入 retrospective 評估是否當地藥妝購買更划算）",
+          "輕量拖鞋或室內便鞋（飯店放鬆雙腳）",
+          "輕量減壓雙肩包或寬背帶斜背包（優先保護肩膀，並留意尺寸方便上電車時前背）",
+          "輕量折疊後背袋／購物袋（採購戰利品後可直接擴充）",
+          "隨身輕量保溫瓶／水壺（裝水減重；過安檢時需倒空，見 aviation-luggage）",
+          "輕量化行動電源（隨身攜帶與標示規範詳見 aviation-luggage）",
+          "好穿脫鞋款（京都寺社或日式餐廳常需脫鞋）",
+          "完整乾淨、無破洞的襪子（脫鞋場合禮儀）",
+          "小零錢包（投幣置物櫃、賽錢箱、自動販賣機）"
+        ],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **適用情境**：每日步行 15,000–25,000 步以上，以 [[東京]]、[[京都]]、[[大阪]]、[[台北]] 等都會景點、商店街與寺社參拜為主的行程。\n> **建議搭配**：[[base-essentials]] ＋ 對應季節模組（[[spring]]／[[summer]]／[[autumn]]／[[winter]]）"
+          },
+          {
+            "heading": "1. 足部與下肢續航",
+            "content": "- [ ] 已經穿軟磨合過的避震運動鞋（**避免穿全新未磨合鞋款**；空間允許建議帶 2 雙輪替）\n- [ ] 加厚機能運動襪／五指襪（減少腳趾摩擦起水泡）\n- [ ] 防磨腳貼／水泡貼／彈性繃帶\n- [ ] 休足時間或舒緩貼布（可列入 [[retrospective]] 評估是否當地藥妝購買更划算）\n- [ ] 輕量拖鞋或室內便鞋（飯店放鬆雙腳）"
+          },
+          {
+            "heading": "2. 輕量化隨身包與解放雙手",
+            "content": "- [ ] 輕量減壓雙肩包或寬背帶斜背包（優先保護肩膀，並留意尺寸方便上電車時前背）\n- [ ] 輕量折疊後背袋／購物袋（採購戰利品後可直接擴充）\n- [ ] 隨身輕量保溫瓶／水壺（裝水減重；過安檢時需倒空，見 [[aviation-luggage]]）\n- [ ] 輕量化行動電源（**隨身攜帶與標示規範詳見 [[aviation-luggage]]**）"
+          },
+          {
+            "heading": "3. 寺社參拜與室內外切換友善",
+            "content": "- [ ] 好穿脫鞋款（京都寺社或日式餐廳常需脫鞋）\n- [ ] 完整乾淨、無破洞的襪子（脫鞋場合禮儀）\n- [ ] 小零錢包（投幣置物櫃、賽錢箱、自動販賣機）"
+          },
+          {
+            "heading": "4. 相關連結",
+            "content": "- [[base-essentials]]：基礎必帶清單\n- [[aviation-luggage]]：行動電源與水壺過安檢提醒\n- [[東京]] ｜ [[京都]] ｜ [[大阪]]：對應都會景點總覽\n- [[retrospective]]：回國後紀錄實戰步數與鞋子／貼布評價"
+          }
+        ],
+        "region": "東京・京都・大阪等都會區"
+      }
+    ],
+    "retrospective": [
+      {
+        "id": "retrospective",
+        "title": "歷次旅遊行前準備回顧與迭代區",
+        "category": "packing-retrospective",
+        "last_updated": "2026-12-21",
+        "tags": [
+          "日本旅遊",
+          "行前準備",
+          "經驗回饋",
+          "跨次迭代"
+        ],
+        "path": "wiki/packing/retrospective.md",
+        "links": [
+          "base-essentials",
+          "spring",
+          "summer",
+          "autumn",
+          "winter",
+          "hokkaido-snow",
+          "urban-walking",
+          "japan-entry",
+          "aviation-luggage"
+        ],
+        "checklistItems": [],
+        "sections": [
+          {
+            "heading": "",
+            "content": "> **使用方式（Compile-not-RAG 回饋閉環）**：\n> 每次回國後，將心得直接丟進 `raw/notes/`，由 LLM Agent **增量追加**到本頁三大區塊，並同步評估是否要更新 [[base-essentials]]、四季模組（[[spring]]／[[summer]]／[[autumn]]／[[winter]]）、區域模組（[[hokkaido-snow]]／[[urban-walking]]）或規則頁（[[japan-entry]]／[[aviation-luggage]]）。**嚴禁整份覆寫既有歷史經驗。**"
+          },
+          {
+            "heading": "1. 每次必忘",
+            "content": "- _範例格式：`[YYYY-MM | 目的地／季節] 忘記物品 — 影響與補救方式 → 已同步更新至 [[對應頁面]]`_\n- _（尚未填入紀錄）_"
+          },
+          {
+            "heading": "2. 帶了根本沒用到",
+            "content": "- _範例格式：`[YYYY-MM | 目的地／季節] 冗餘物品 — 沒用到的原因（例如飯店有提供／天氣比預期暖） → 建議移出或改列選帶`_\n- _（尚未填入紀錄）_"
+          },
+          {
+            "heading": "3. 當地買反而更划算",
+            "content": "- _範例格式：`[YYYY-MM | 目的地／季節] 品項 — 購買地點／價差或規格優勢（例如：暖暖包、休足時間、防曬／保濕噴霧、雨傘） → 注意是否受 [[aviation-luggage]] 攜帶限制`_\n- _（尚未填入紀錄）_"
+          },
+          {
+            "heading": "4. 行程紀錄索引（每次回國追加一列）",
+            "content": "| 日期 | 城市／區域 | 季節 | 主要痛點或亮點 | 已同步更新之 Wiki 頁面 |\n| --- | --- | --- | --- | --- |\n| _待新增_ | _—_ | _—_ | _—_ | _—_ |"
+          },
+          {
+            "heading": "5. 相關連結",
+            "content": "- [[base-essentials]]：基礎必帶清單\n- [[japan-entry]]：日本入境與免稅檢疫規定\n- [[aviation-luggage]]：隨身與托運行李規定\n- [[spring]] ｜ [[summer]] ｜ [[autumn]] ｜ [[winter]]：四季模組\n- [[hokkaido-snow]] ｜ [[urban-walking]]：區域模組"
+          }
+        ]
+      }
+    ]
+  }
+}
