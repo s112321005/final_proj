@@ -195,13 +195,6 @@ updated: 2026-12-21
 
 ---
 
-## 六、本地預覽與 GitHub Pages 部署提醒
 
-- **正式部署目標**：`https://s112321005.github.io/final_proj/`（將專案推送至該 GitHub Pages 倉庫後，前端會自動讀取同源的 `./data/wiki.json`）。
-- **本地預覽**：直接以 `file://` 雙擊開啟 `index.html` 時，瀏覽器會因 CORS 阻擋讀取 `./data/wiki.json`。請在專案根目錄啟動簡易伺服器再開啟：
-
-```bash
-python -m http.server 8000
-```
 
 然後瀏覽 `http://localhost:8000`。
