@@ -20,7 +20,7 @@
 travel-planner-wiki/
 │
 ├── AGENTS.md               # 本規則文件
-├── index.html              # 展示用網站首頁（AI 自動維護與更新）
+├── TripNote.html              # 展示用網站首頁（AI 自動維護與更新）
 ├── index.md                # 知識庫總索引 (Content Catalog)
 ├── log.md                  # 知識庫異動日誌 (Chronological Log)
 │
