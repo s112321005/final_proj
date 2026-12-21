@@ -482,6 +482,7 @@
               <label class="cursor-pointer"><input type="checkbox" name="pref" value="自然景觀" class="sr-only peer" /><span class="inline-flex px-3.5 py-1.5 rounded-full text-sm font-bold border-[3px] border-[#3E2723] bg-white peer-checked:bg-rose-500 peer-checked:text-white">🌿 自然</span></label>
               <label class="cursor-pointer"><input type="checkbox" name="pref" value="地標夜景" class="sr-only peer" /><span class="inline-flex px-3.5 py-1.5 rounded-full text-sm font-bold border-[3px] border-[#3E2723] bg-white peer-checked:bg-rose-500 peer-checked:text-white">🌃 夜景</span></label>
               <label class="cursor-pointer"><input type="checkbox" name="pref" value="慢活咖啡" checked class="sr-only peer" /><span class="inline-flex px-3.5 py-1.5 rounded-full text-sm font-bold border-[3px] border-[#3E2723] bg-white peer-checked:bg-rose-500 peer-checked:text-white">☕ 慢活</span></label>
+              <label class="cursor-pointer"><input type="checkbox" name="pref" value="數位藝術" class="sr-only peer" /><span class="inline-flex px-3.5 py-1.5 rounded-full text-sm font-bold border-[3px] border-[#3E2723] bg-white peer-checked:bg-rose-500 peer-checked:text-white">✨ 數位藝術</span></label>
             </div>
             <div class="flex items-center gap-3">
               <select id="input-transport" class="rounded-2xl border-[3px] border-[#3E2723] bg-white px-3 py-2 text-sm font-bold">
@@ -498,7 +499,10 @@
 
       <!-- Itinerary Header Card (Date & Days editable, NO map/budget/sync buttons) -->
       <div class="cute-card rounded-3xl p-5 space-y-2">
-        <h1 id="itin-title" class="text-2xl font-extrabold text-[#3E2723]">東京 3 日時間軸行程</h1>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h1 id="itin-title" class="text-2xl font-extrabold text-[#3E2723]">東京 3 日時間軸行程</h1>
+          <button type="button" id="itin-goto-packing-btn" class="px-4 py-1.5 rounded-full bg-[#F7E1AC] hover:bg-[#f2d488] text-[#4E443E] border-[3px] border-[#3E2723] shadow-[2px_2px_0px_#3E2723] text-sm font-extrabold no-print">🧳 依此日期推薦行李清單 ↗</button>
+        </div>
         <div class="flex flex-wrap items-center gap-3 text-sm font-bold text-amber-900/85">
           <div class="flex items-center gap-1.5">
             <label for="itin-start-date-input" class="font-extrabold">📅 出發日：</label>
@@ -927,8 +931,7 @@
     let CITY_COORDS = {
       "東京": { lat: 35.6762, lon: 139.6503 },
       "京都": { lat: 35.0116, lon: 135.7681 },
-      "大阪": { lat: 34.6937, lon: 135.5023 },
-      "台北": { lat: 25.0330, lon: 121.5654 }
+      "大阪": { lat: 34.6937, lon: 135.5023 }
     };
     let KNOWLEDGE_BASE = [];
     let WIKI_GUIDES = {
@@ -974,9 +977,15 @@
         const res = await fetch("./data/wiki.json", { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const wiki = await res.json();
-        if (wiki.cityCoords && typeof wiki.cityCoords === "object") CITY_COORDS = wiki.cityCoords;
-        if (wiki.cityPhotos && typeof wiki.cityPhotos === "object") CITY_PHOTOS = wiki.cityPhotos;
-        if (Array.isArray(wiki.spots)) KNOWLEDGE_BASE = wiki.spots;
+        if (wiki.cityCoords && typeof wiki.cityCoords === "object") {
+          CITY_COORDS = Object.fromEntries(Object.entries(wiki.cityCoords).filter(([k]) => k !== "台北"));
+        }
+        if (wiki.cityPhotos && typeof wiki.cityPhotos === "object") {
+          CITY_PHOTOS = Object.fromEntries(Object.entries(wiki.cityPhotos).filter(([k]) => k !== "台北"));
+        }
+        if (Array.isArray(wiki.spots)) {
+          KNOWLEDGE_BASE = wiki.spots.filter(s => s.city !== "台北");
+        }
         if (wiki.guides && typeof wiki.guides === "object") {
           WIKI_GUIDES = {
             rules: Array.isArray(wiki.guides.rules) ? wiki.guides.rules : [],
@@ -1235,23 +1244,6 @@
           <path d="M58 12 V104 M12 58 H104 M26 26 L90 90 M90 26 L26 90" stroke="#4E443E" stroke-width="2" opacity="0.65"/>
           <circle cx="58" cy="58" r="10" fill="#F7E1AC" stroke="#4E443E" stroke-width="2.8"/>
           <path d="M40 126 L58 64 L76 126" fill="none" stroke="#4E443E" stroke-width="3.2" stroke-linecap="round"/>
-        </g>`,
-      "台北": `
-        <rect width="900" height="260" fill="#E7EEF2"/>
-        <path d="M0 198 Q190 150 410 194 T900 182 V260 H0 Z" fill="#C4D8C7" stroke="#4E443E" stroke-width="3"/>
-        <g transform="translate(556, 36)">
-          <rect x="34" y="138" width="52" height="44" fill="#BDD2DC" stroke="#4E443E" stroke-width="3"/>
-          <path d="M30 138 L40 112 H80 L90 138 Z" fill="#9EBFC9" stroke="#4E443E" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M34 112 L42 88 H78 L86 112 Z" fill="#BDD2DC" stroke="#4E443E" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M38 88 L45 64 H75 L82 88 Z" fill="#9EBFC9" stroke="#4E443E" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M42 64 L48 42 H72 L78 64 Z" fill="#BDD2DC" stroke="#4E443E" stroke-width="3" stroke-linejoin="round"/>
-          <line x1="60" y1="42" x2="60" y2="10" stroke="#4E443E" stroke-width="3.2" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(690, 140)">
-          <rect x="0" y="12" width="124" height="58" rx="6" fill="#E8B4A0" stroke="#4E443E" stroke-width="3"/>
-          <path d="M18 70 V42 A14 14 0 0 1 46 42 V70 Z" fill="#FFF7E8" stroke="#4E443E" stroke-width="2.5"/>
-          <path d="M78 70 V42 A14 14 0 0 1 106 42 V70 Z" fill="#FFF7E8" stroke="#4E443E" stroke-width="2.5"/>
-          <rect x="-4" y="6" width="132" height="10" rx="4" fill="#F7E1AC" stroke="#4E443E" stroke-width="2.8"/>
         </g>`
     };
 
@@ -3083,6 +3075,17 @@
           if (appState.currentPage === "home") renderHomeWidgets();
           showToast("航班資訊已更新 ✈️", "success");
         }
+      });
+
+      document.getElementById("itin-goto-packing-btn")?.addEventListener("click", () => {
+        appState.pretripWikiTab = "recommended";
+        appState.pretripSeason = "auto";
+        switchPage("pretrip");
+        setTimeout(() => {
+          const sec = document.getElementById("sec-wiki-guides");
+          if (sec) sec.classList.remove("hidden");
+          sec?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
       });
 
       document.getElementById("itin-start-date-input").addEventListener("change", (e) => {
