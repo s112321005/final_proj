@@ -37,6 +37,17 @@ REQUIRED_SPOT_FIELDS = (
 )
 
 
+def is_placeholder_line(line: str) -> bool:
+    """過濾掉給 Wiki 維護者看的範例與佔位文字。"""
+    stripped = line.strip()
+    return (
+        "範例格式：" in stripped
+        or stripped.startswith("- _範例")
+        or stripped == "- _（尚未填入紀錄）_"
+        or "(增補)" in stripped
+    )
+
+
 def _strip_inline_comment(value: str) -> str:
     in_single = False
     in_double = False
@@ -322,6 +333,8 @@ def _extract_checklist_items(body: str) -> list[str]:
     items: list[str] = []
     seen: set[str] = set()
     for line in body.splitlines():
+        if is_placeholder_line(line):
+            continue
         m = re.match(r"^\s*-\s+\[[ xX]\]\s+(.+)$", line)
         if not m:
             continue
@@ -330,7 +343,6 @@ def _extract_checklist_items(body: str) -> list[str]:
         clean = re.sub(r"\[\[([^\[\]|]+)(?:\|([^\]]+))?\]\]", lambda x: x.group(2) or x.group(1), raw)
         clean = re.sub(r"\*\*([^*]+)\*\*", r"\1", clean)
         clean = re.sub(r"`([^`]+)`", r"\1", clean)
-        # Keep checklist label concise: remove parenthetical pointers only if long? No, keep faithful but trim leading/trailing spaces
         if clean and clean not in seen:
             seen.add(clean)
             items.append(clean)
@@ -365,15 +377,17 @@ def _parse_sections(body: str) -> list[dict]:
         if m:
             if current_heading or any(l.strip() for l in current_lines):
                 content = "\n".join(current_lines).strip()
-                if current_heading or content:
+                if content:
                     sections.append({"heading": current_heading, "content": content})
             current_heading = m.group(1).strip()
             current_lines = []
         else:
+            if is_placeholder_line(line):
+                continue
             current_lines.append(line)
     if current_heading or any(l.strip() for l in current_lines):
         content = "\n".join(current_lines).strip()
-        if current_heading or content:
+        if content:
             sections.append({"heading": current_heading, "content": content})
     return sections
 
@@ -477,11 +491,11 @@ def main() -> int:
         if errors:
             print(f"\n錯誤 ({len(errors)}):")
             for e in errors:
-                print(f"  - {e}")
+                print(f" - {e}")
         if warnings:
             print(f"\n提醒 ({len(warnings)}):")
             for w in warnings:
-                print(f"  - {w}")
+                print(f" - {w}")
         if not errors and not warnings:
             print("一切正常，無錯誤或提醒。")
 
