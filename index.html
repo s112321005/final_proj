@@ -429,16 +429,33 @@
         </div>
       </div>
 
-      <!-- Collapsible 5: Dynamic LLM Wiki Pre-trip Suggestions (Zero Hardcode) -->
+      <!-- Collapsible 5: Dynamic LLM Wiki Pre-trip Suggestions (Minimal + Q&A) -->
       <div class="cute-card rounded-3xl overflow-hidden">
         <button type="button" class="collapse-toggle w-full px-6 py-4 bg-[#DDD5E8]/55 flex items-center justify-between text-left border-b-[3px] border-orange-100" data-target="sec-wiki-guides">
-          <span class="text-lg font-extrabold text-[#4E443E]">📚 Wiki 彈性建議（法規・打包・迭代回顧） <span id="wiki-guides-count-badge" class="ml-2 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#4E443E] text-xs font-extrabold">0 份</span></span>
+          <span class="text-lg font-extrabold text-[#4E443E]">📚 行前 Wiki 建議 <span id="wiki-guides-count-badge" class="ml-2 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#4E443E] text-xs font-extrabold">0 份</span></span>
           <span class="collapse-icon text-xl font-bold text-[#4E443E]">▾</span>
         </button>
         <div id="sec-wiki-guides" class="p-5 sm:p-6 space-y-4">
           <div id="pretrip-wiki-meta" class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#84776E]"></div>
+
+          <!-- Simple Wiki Q&A Box -->
+          <div class="p-3.5 rounded-2xl bg-[#FFF9EE] border-2 border-[#4E443E]/25 space-y-2.5">
+            <form id="wiki-qa-form" class="flex gap-2">
+              <input id="wiki-qa-input" type="text" placeholder="🔍 快速問答（例：行動電源、液體、冬天、退稅）" class="flex-1 rounded-full border-2 border-[#4E443E] bg-white px-3.5 py-1.5 text-xs sm:text-sm font-bold" />
+              <button type="submit" class="px-4 py-1.5 rounded-full bg-[#EC8B80] hover:bg-[#e27c71] text-white border-2 border-[#4E443E] text-xs font-extrabold shrink-0">查詢</button>
+            </form>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+              <span class="text-[#84776E]">常見問題：</span>
+              <button type="button" class="wiki-qa-chip px-2.5 py-0.5 rounded-full bg-white border border-[#4E443E]/40 hover:bg-[#F7E1AC]" data-q="行動電源">行動電源規定</button>
+              <button type="button" class="wiki-qa-chip px-2.5 py-0.5 rounded-full bg-white border border-[#4E443E]/40 hover:bg-[#F7E1AC]" data-q="液體">液體攜帶</button>
+              <button type="button" class="wiki-qa-chip px-2.5 py-0.5 rounded-full bg-white border border-[#4E443E]/40 hover:bg-[#F7E1AC]" data-q="冬季">冬季穿搭</button>
+              <button type="button" class="wiki-qa-chip px-2.5 py-0.5 rounded-full bg-white border border-[#4E443E]/40 hover:bg-[#F7E1AC]" data-q="網路">網卡/eSIM</button>
+            </div>
+            <div id="wiki-qa-result" class="hidden pt-2 border-t border-[#4E443E]/15 space-y-2 text-xs sm:text-sm"></div>
+          </div>
+
           <div id="pretrip-wiki-controls" class="space-y-3"></div>
-          <div id="pretrip-wiki-container" class="space-y-4"></div>
+          <div id="pretrip-wiki-container" class="space-y-3"></div>
         </div>
       </div>
     </section>
@@ -2135,7 +2152,7 @@
       }));
     }
 
-    // ==================== 6B. DYNAMIC PRE-TRIP WIKI SUGGESTIONS ====================
+    // ==================== 6B. DYNAMIC PRE-TRIP WIKI SUGGESTIONS (MINIMAL + Q&A) ====================
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -2188,7 +2205,6 @@
 
     function renderWikiInline(rawText) {
       let s = escapeHtml(rawText);
-      // [[target|label]] or [[target]]
       s = s.replace(/\[\[([^\[\]|]+)(?:\|([^\]]+))?\]\]/g, (_, rawTarget, rawLabel) => {
         const target = rawTarget.trim();
         const label = (rawLabel || rawTarget).trim();
@@ -2210,7 +2226,7 @@
     function renderWikiMarkdown(md) {
       const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
       const out = [];
-      let inList = null; // "ul" | "ol" | "check"
+      let inList = null;
       let inTable = false;
       let tableRows = [];
 
@@ -2242,7 +2258,6 @@
           continue;
         }
 
-        // Table row
         if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
           closeList();
           inTable = true;
@@ -2252,7 +2267,6 @@
           flushTable();
         }
 
-        // Blockquote / alert
         if (trimmed.startsWith(">")) {
           closeList();
           const quoteLines = [];
@@ -2275,7 +2289,6 @@
           continue;
         }
 
-        // H3
         const h3 = trimmed.match(/^###\s+(.+)$/);
         if (h3) {
           closeList();
@@ -2283,7 +2296,6 @@
           continue;
         }
 
-        // Checkbox item (- [ ] ...)
         const cb = line.match(/^\s*-\s+\[([ xX])\]\s+(.+)$/);
         if (cb) {
           if (inList !== "check") {
@@ -2300,7 +2312,6 @@
           continue;
         }
 
-        // Bullet list (supports 1-level indent visually)
         const ul = line.match(/^(\s*)-\s+(.+)$/);
         if (ul) {
           if (inList !== "ul") {
@@ -2313,7 +2324,6 @@
           continue;
         }
 
-        // Ordered list
         const ol = line.match(/^\s*\d+\.\s+(.+)$/);
         if (ol) {
           if (inList !== "ol") {
@@ -2371,59 +2381,99 @@
       showToast(`找不到對應的 Wiki 頁面：${target}`, "info");
     }
 
+    function searchWikiQA(query) {
+      const q = String(query || "").trim().toLowerCase();
+      const resBox = document.getElementById("wiki-qa-result");
+      if (!resBox) return;
+      if (!q) {
+        resBox.classList.add("hidden");
+        resBox.innerHTML = "";
+        return;
+      }
+
+      const hits = [];
+      getAllWikiGuides().forEach(g => {
+        (g.sections || []).forEach(sec => {
+          const lines = String(sec.content || "").split("\n");
+          const matchedLines = lines.filter(l => l.toLowerCase().includes(q) || (sec.heading || "").toLowerCase().includes(q));
+          if (matchedLines.length > 0) {
+            hits.push({
+              guideId: g.id,
+              guideTitle: g.title,
+              heading: sec.heading || "",
+              snippet: matchedLines.slice(0, 3).map(l => l.replace(/^\s*-\s+\[[ xX]\]\s+/, "• ").trim()).join("\n")
+            });
+          }
+        });
+      });
+
+      resBox.classList.remove("hidden");
+      if (!hits.length) {
+        resBox.innerHTML = `<div class="text-[#84776E] font-bold">找不到與「${escapeHtml(query)}」相關的紀錄，可以試試其他關鍵字。</div>`;
+        return;
+      }
+
+      resBox.innerHTML = hits.slice(0, 3).map(h => `
+        <div class="p-2.5 rounded-xl bg-white border border-[#4E443E]/25 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-[#4E443E] text-xs">${escapeHtml(h.guideTitle)}${h.heading ? ` · ${escapeHtml(h.heading)}` : ""}</span>
+            <button type="button" class="wiki-qa-jump text-[11px] font-extrabold text-sky-700 hover:underline shrink-0" data-id="${escapeHtml(h.guideId)}">看原模組 ↗</button>
+          </div>
+          <div class="text-xs text-[#4E443E]/90 whitespace-pre-line leading-relaxed">${renderWikiInline(h.snippet)}</div>
+        </div>
+      `).join("");
+
+      resBox.querySelectorAll(".wiki-qa-jump").forEach(btn => {
+        btn.addEventListener("click", () => navigateToWikiRef(btn.dataset.id));
+      });
+    }
+
     function renderGuideCardHtml(guide, isSuggested = false) {
       const catStyle = {
-        "rules": { badge: "法規／航空", bg: "bg-[#F7D4CF]/75", icon: "📋" },
-        "packing": { badge: "基礎必帶", bg: "bg-[#C4D8C7]/70", icon: "🎒" },
-        "packing-season": { badge: "季節模組", bg: "bg-[#F7E1AC]/80", icon: "🌦️" },
-        "packing-region": { badge: "區域／型態", bg: "bg-[#C8DCE6]/80", icon: "🧭" },
-        "packing-retrospective": { badge: "經驗回顧", bg: "bg-[#DDD5E8]/80", icon: "🔁" }
+        "rules": { badge: "法規", bg: "bg-[#F7D4CF]/75", icon: "📋" },
+        "packing": { badge: "必帶", bg: "bg-[#C4D8C7]/70", icon: "🎒" },
+        "packing-season": { badge: "季節", bg: "bg-[#F7E1AC]/80", icon: "🌦️" },
+        "packing-region": { badge: "區域", bg: "bg-[#C8DCE6]/80", icon: "🧭" },
+        "packing-retrospective": { badge: "回顧", bg: "bg-[#DDD5E8]/80", icon: "🔁" }
       }[guide.category] || { badge: "Wiki", bg: "bg-amber-50", icon: "📖" };
 
-      const isOpen = appState.pretripOpenGuides[guide.id] !== undefined
-        ? appState.pretripOpenGuides[guide.id]
-        : (guide.category === "rules" || isSuggested);
-
-      const statusBadge = guide.status === "needs-check"
-        ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-500 text-amber-900 text-[11px] font-extrabold">待查證</span>`
-        : (guide.status === "verified" ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-500 text-emerald-900 text-[11px] font-extrabold">已查證</span>` : "");
+      const isOpen = !!appState.pretripOpenGuides[guide.id];
+      const items = (guide.checklistItems || []).map(t => stripMdForChecklist(t)).filter(Boolean);
+      const missingCount = items.filter(t => !isChecklistItemAdded(t)).length;
 
       const suggestBadge = isSuggested
-        ? `<span class="px-2 py-0.5 rounded-full bg-[#EC8B80] text-white text-[11px] font-extrabold">依行程推薦</span>`
+        ? `<span class="px-2 py-0.5 rounded-full bg-[#EC8B80] text-white text-[11px] font-extrabold">推薦</span>`
         : "";
-
-      const itemCount = (guide.checklistItems || []).length;
-      const missingCount = (guide.checklistItems || []).filter(t => !isChecklistItemAdded(t)).length;
 
       return `
         <div id="wiki-guide-card-${escapeHtml(guide.id)}" class="rounded-2xl border-[2.5px] border-[#4E443E] bg-[#FFFDF8] overflow-hidden shadow-[2px_3px_0_rgba(78,68,62,0.12)]">
-          <div class="px-4 py-3 ${catStyle.bg} border-b-2 border-[#4E443E]/25 flex flex-wrap items-center justify-between gap-2">
-            <button type="button" class="wiki-guide-toggle flex items-center gap-2 text-left flex-1 min-w-0" data-id="${escapeHtml(guide.id)}">
-              <span class="text-lg shrink-0">${catStyle.icon}</span>
-              <span class="font-extrabold text-sm sm:text-base text-[#4E443E] truncate">${escapeHtml(guide.title)}</span>
+          <div class="px-4 py-2.5 ${catStyle.bg} border-b-2 border-[#4E443E]/20 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-base shrink-0">${catStyle.icon}</span>
+              <span class="font-extrabold text-sm text-[#4E443E] truncate">${escapeHtml(guide.title)}</span>
               ${suggestBadge}
-              ${statusBadge}
-            </button>
+            </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${itemCount > 0 ? `<button type="button" class="wiki-add-all-btn px-2.5 py-1 rounded-full border-2 border-[#4E443E] text-xs font-extrabold ${missingCount > 0 ? "bg-white hover:bg-emerald-100 text-[#4E443E]" : "bg-emerald-100 text-emerald-900"}" data-id="${escapeHtml(guide.id)}">${missingCount > 0 ? `＋ 全部加入 (${missingCount})` : "✓ 已全數加入"}</button>` : ""}
-              <a href="./${escapeHtml(guide.path)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-full bg-white/80 hover:bg-white border border-[#4E443E]/40 text-[11px] font-bold text-[#4E443E]" title="檢視原始 Markdown">MD ↗</a>
-              <button type="button" class="wiki-guide-toggle w-7 h-7 rounded-full bg-white/80 border border-[#4E443E]/40 text-xs font-extrabold text-[#4E443E]" data-id="${escapeHtml(guide.id)}">${isOpen ? "▾" : "▸"}</button>
+              ${items.length > 0 ? `<button type="button" class="wiki-add-all-btn px-2.5 py-0.5 rounded-full border-2 border-[#4E443E] text-xs font-extrabold ${missingCount > 0 ? "bg-white hover:bg-emerald-100 text-[#4E443E]" : "bg-emerald-100 text-emerald-900"}" data-id="${escapeHtml(guide.id)}">${missingCount > 0 ? `＋ 全加 (${missingCount})` : "✓ 已全加"}</button>` : ""}
+              <button type="button" class="wiki-guide-toggle px-2.5 py-0.5 rounded-full bg-white/85 border border-[#4E443E]/40 text-xs font-extrabold text-[#4E443E]" data-id="${escapeHtml(guide.id)}">${isOpen ? "收合說明 ▴" : "詳細說明 ▸"}</button>
             </div>
           </div>
-          <div class="${isOpen ? "" : "hidden"} p-4 space-y-3">
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-[#84776E]">
-              <span>分類：${catStyle.badge}</span>
-              ${guide.last_updated ? `<span>最後更新：${escapeHtml(guide.last_updated)}</span>` : ""}
-              ${guide.applies_to ? `<span class="text-[#4E443E]">適用對象：${escapeHtml(guide.applies_to)}</span>` : ""}
-            </div>
-            <div class="space-y-3">
-              ${(guide.sections || []).map(sec => `
-                <div class="space-y-1.5 ${sec.heading ? "pt-2 border-t border-orange-100 first:pt-0 first:border-t-0" : ""}">
-                  ${sec.heading ? `<h3 class="text-sm font-extrabold text-[#4E443E]">${renderWikiInline(sec.heading)}</h3>` : ""}
-                  <div class="space-y-1.5">${renderWikiMarkdown(sec.content)}</div>
-                </div>
-              `).join("")}
-            </div>
+
+          ${items.length > 0 ? `
+            <div class="px-4 py-2.5 flex flex-wrap gap-1.5 bg-white">
+              ${items.map(plain => {
+                const added = isChecklistItemAdded(plain);
+                return `<button type="button" class="wiki-add-item-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-[#4E443E]/35 transition-all ${added ? "bg-emerald-50 text-emerald-800 border-emerald-300" : "bg-[#FFF9EE] hover:bg-[#F7E1AC] text-[#4E443E]"}" data-item="${escapeHtml(plain)}">${added ? "✓" : "＋"} ${escapeHtml(plain)}</button>`;
+              }).join("")}
+            </div>` : ""}
+
+          <div class="${isOpen ? "" : "hidden"} px-4 pb-4 pt-2 border-t border-orange-100 space-y-2.5 bg-[#FFFDF8]">
+            ${(guide.sections || []).map(sec => `
+              <div class="space-y-1">
+                ${sec.heading ? `<h3 class="text-xs font-extrabold text-[#4E443E]">${renderWikiInline(sec.heading)}</h3>` : ""}
+                <div class="space-y-1">${renderWikiMarkdown(sec.content)}</div>
+              </div>
+            `).join("")}
           </div>
         </div>`;
     }
@@ -2441,112 +2491,75 @@
       if (WIKI_META.mode !== "external" && allGuides.length === 0) {
         metaEl.innerHTML = `<span class="text-rose-600">尚未載入外部 data/wiki.json</span>`;
         ctrlEl.innerHTML = "";
-        contEl.innerHTML = `
-          <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-sm font-bold text-amber-950 space-y-2">
-            <div>⚠️ 目前無法讀取 <code>./data/wiki.json</code>，無法動態顯示行前準備 Wiki 建議。</div>
-            <div>推送至 GitHub Pages 後會自動連線；本地測試請先執行：<code>python -m http.server 8000</code></div>
-          </div>`;
+        contEl.innerHTML = `<div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-300 text-xs font-bold text-amber-950">⚠️ 無法讀取 <code>./data/wiki.json</code>（本地測試請執行 <code>python -m http.server 8000</code>）</div>`;
         return;
       }
 
       const startDate = appState.itinerary?.startDate || appState.form.startDate || "";
-      const dest = appState.itinerary?.destination || appState.form.destination || "";
       const autoSeason = detectSuggestedSeasonFromDate(startDate);
       const activeSeason = appState.pretripSeason === "auto" ? autoSeason : appState.pretripSeason;
 
-      metaEl.innerHTML = `
-        <span>📡 來源：<code>./data/wiki.json</code>（外部 Wiki 動態編譯・最後更新 ${escapeHtml(WIKI_META.updated || "未知")}）</span>
-        <span>${startDate ? `目前出發日：${escapeHtml(startDate)}${dest ? `・${escapeHtml(dest)}` : ""}` : "彈性模式：可自由切換季節與區域模組"}</span>
-      `;
+      metaEl.innerHTML = `<span>來源：<code>./data/wiki.json</code></span><span>${startDate ? `出發：${escapeHtml(startDate)}` : ""}</span>`;
 
       const tabs = [
-        { id: "recommended", label: "✨ 推薦組合" },
-        { id: "rules", label: `📋 法規 (${WIKI_GUIDES.rules.length})` },
-        { id: "base", label: `🎒 基礎必帶` },
-        { id: "seasons", label: `🌦️ 季節 (${WIKI_GUIDES.packingSeasons.length})` },
-        { id: "regions", label: `🧭 區域 (${WIKI_GUIDES.packingRegions.length})` },
-        { id: "retrospective", label: "🔁 經驗回顧" },
-        { id: "all", label: `全部 (${allGuides.length})` }
+        { id: "recommended", label: "✨ 推薦" },
+        { id: "rules", label: "📋 法規" },
+        { id: "base", label: "🎒 必帶" },
+        { id: "seasons", label: "🌦️ 季節" },
+        { id: "regions", label: "🧭 區域" },
+        { id: "retrospective", label: "🔁 回顧" }
       ];
-
-      const seasonPills = WIKI_GUIDES.packingSeasons.map(sg => {
-        const key = sg.season || sg.id;
-        const isAct = activeSeason === key;
-        const isAuto = autoSeason === key;
-        const shortName = sg.title.replace(/打包模組.*$/, "").replace(/（.*）/, "").trim() || key;
-        return `<button type="button" class="wiki-season-pill px-3 py-1 rounded-full text-xs font-extrabold border-2 border-[#4E443E] ${isAct ? "bg-[#F7E1AC] shadow-[1px_2px_0_rgba(78,68,62,0.18)]" : "bg-white text-[#4E443E] hover:bg-amber-50"}" data-season="${escapeHtml(key)}">${escapeHtml(shortName)}${isAuto ? " · 出發季" : ""}</button>`;
-      }).join("");
-
-      const regionPills = WIKI_GUIDES.packingRegions.map(rg => {
-        const isAct = appState.pretripRegions.includes(rg.id);
-        const shortName = rg.title.replace(/裝備模組.*$/, "").trim() || rg.id;
-        return `<button type="button" class="wiki-region-pill px-3 py-1 rounded-full text-xs font-extrabold border-2 border-[#4E443E] ${isAct ? "bg-[#C8DCE6] shadow-[1px_2px_0_rgba(78,68,62,0.18)]" : "bg-white text-[#4E443E] hover:bg-sky-50"}" data-region="${escapeHtml(rg.id)}">${isAct ? "✓ " : "＋ "}${escapeHtml(shortName)}</button>`;
-      }).join("");
 
       ctrlEl.innerHTML = `
         <div class="flex flex-wrap gap-1.5">
-          ${tabs.map(t => `<button type="button" class="wiki-tab-btn px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#4E443E] ${appState.pretripWikiTab === t.id ? "bg-[#EC8B80] text-white" : "bg-white text-[#4E443E] hover:bg-rose-50"}" data-tab="${t.id}">${t.label}</button>`).join("")}
-        </div>
-        ${(appState.pretripWikiTab === "recommended" || appState.pretripWikiTab === "seasons" || appState.pretripWikiTab === "regions") ? `
-          <div class="p-3 rounded-2xl bg-[#FFF9EE] border-2 border-[#4E443E]/25 flex flex-col sm:flex-row sm:items-center gap-2.5 text-xs font-bold">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[#84776E]">季節模組：</span>
-              ${seasonPills}
-            </div>
-            <div class="hidden sm:block text-[#4E443E]/30">|</div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[#84776E]">疊加區域：</span>
-              ${regionPills || `<span class="text-[#84776E]">（無）</span>`}
-            </div>
-          </div>` : ""}
-      `;
+          ${tabs.map(t => `<button type="button" class="wiki-tab-btn px-3 py-1 rounded-full text-xs font-extrabold border-2 border-[#4E443E] ${appState.pretripWikiTab === t.id ? "bg-[#EC8B80] text-white" : "bg-white text-[#4E443E]"}" data-tab="${t.id}">${t.label}</button>`).join("")}
+        </div>`;
 
       let visible = [];
       const tab = appState.pretripWikiTab;
       if (tab === "rules") visible = WIKI_GUIDES.rules;
       else if (tab === "base") visible = WIKI_GUIDES.packingBase;
-      else if (tab === "seasons") visible = WIKI_GUIDES.packingSeasons.filter(g => !activeSeason || (g.season || g.id) === activeSeason);
-      else if (tab === "regions") visible = appState.pretripRegions.length ? WIKI_GUIDES.packingRegions.filter(g => appState.pretripRegions.includes(g.id)) : WIKI_GUIDES.packingRegions;
+      else if (tab === "seasons") visible = WIKI_GUIDES.packingSeasons;
+      else if (tab === "regions") visible = WIKI_GUIDES.packingRegions;
       else if (tab === "retrospective") visible = WIKI_GUIDES.retrospective;
-      else if (tab === "all") visible = allGuides;
       else {
-        // recommended: rules + base + selected/auto season + selected regions + retrospective
         const recSeason = WIKI_GUIDES.packingSeasons.filter(g => activeSeason && (g.season || g.id) === activeSeason);
-        const recRegions = WIKI_GUIDES.packingRegions.filter(g => appState.pretripRegions.includes(g.id));
-        visible = [...WIKI_GUIDES.rules, ...WIKI_GUIDES.packingBase, ...recSeason, ...recRegions, ...WIKI_GUIDES.retrospective];
+        visible = [...WIKI_GUIDES.rules, ...WIKI_GUIDES.packingBase, ...recSeason];
       }
 
-      if (tab === "seasons" && !visible.length) visible = WIKI_GUIDES.packingSeasons;
-
       contEl.innerHTML = visible.map(g => {
-        const isSug = (g.category === "packing-season" && (g.season || g.id) === autoSeason)
-          || (g.category === "packing-region" && appState.pretripRegions.includes(g.id));
+        const isSug = g.category === "packing-season" && (g.season || g.id) === autoSeason;
         return renderGuideCardHtml(g, isSug);
-      }).join("") || `<div class="text-sm font-bold text-[#84776E] py-4 text-center">此分類目前尚無 Wiki 模組。</div>`;
+      }).join("") || `<div class="text-xs font-bold text-[#84776E] py-3 text-center">此分類尚無模組。</div>`;
 
-      // Bind controls
+      // Bind Q&A
+      const qaForm = document.getElementById("wiki-qa-form");
+      const qaInput = document.getElementById("wiki-qa-input");
+      if (qaForm && !qaForm.dataset.bound) {
+        qaForm.dataset.bound = "1";
+        qaForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          searchWikiQA(qaInput?.value || "");
+        });
+      }
+      document.querySelectorAll(".wiki-qa-chip").forEach(chip => {
+        if (!chip.dataset.bound) {
+          chip.dataset.bound = "1";
+          chip.addEventListener("click", () => {
+            if (qaInput) qaInput.value = chip.dataset.q;
+            searchWikiQA(chip.dataset.q);
+          });
+        }
+      });
+
+      // Bind tabs & card actions
       ctrlEl.querySelectorAll(".wiki-tab-btn").forEach(btn => btn.addEventListener("click", () => {
         appState.pretripWikiTab = btn.dataset.tab;
         renderPretripWikiSuggestions();
       }));
-      ctrlEl.querySelectorAll(".wiki-season-pill").forEach(btn => btn.addEventListener("click", () => {
-        appState.pretripSeason = btn.dataset.season;
-        appState.pretripOpenGuides[btn.dataset.season] = true;
-        renderPretripWikiSuggestions();
-      }));
-      ctrlEl.querySelectorAll(".wiki-region-pill").forEach(btn => btn.addEventListener("click", () => {
-        const id = btn.dataset.region;
-        if (appState.pretripRegions.includes(id)) appState.pretripRegions = appState.pretripRegions.filter(x => x !== id);
-        else { appState.pretripRegions.push(id); appState.pretripOpenGuides[id] = true; }
-        renderPretripWikiSuggestions();
-      }));
       contEl.querySelectorAll(".wiki-guide-toggle").forEach(btn => btn.addEventListener("click", () => {
         const id = btn.dataset.id;
-        const g = findWikiGuideById(id);
-        const cur = appState.pretripOpenGuides[id] !== undefined
-          ? appState.pretripOpenGuides[id]
-          : (g?.category === "rules" || (g?.category === "packing-season" && (g.season || g.id) === autoSeason) || (g?.category === "packing-region" && appState.pretripRegions.includes(g.id)));
-        appState.pretripOpenGuides[id] = !cur;
+        appState.pretripOpenGuides[id] = !appState.pretripOpenGuides[id];
         renderPretripWikiSuggestions();
       }));
       contEl.querySelectorAll(".wiki-add-item-btn").forEach(btn => btn.addEventListener("click", () => {
@@ -2556,20 +2569,11 @@
         const g = findWikiGuideById(btn.dataset.id);
         if (!g) return;
         let added = 0;
-        (g.checklistItems || []).forEach(item => {
-          if (addWikiSuggestionToChecklist(item, true)) added++;
-        });
+        (g.checklistItems || []).forEach(item => { if (addWikiSuggestionToChecklist(item, true)) added++; });
         if (added > 0) {
-          saveToStorage();
-          renderChecklist();
-          renderPretripWikiSuggestions();
-          showToast(`已從「${g.title}」加入 ${added} 個項目 ✅`, "success");
-        } else {
-          showToast("此模組項目皆已在清單中", "info");
+          saveToStorage(); renderChecklist(); renderPretripWikiSuggestions();
+          showToast(`已加入 ${added} 個項目 ✅`, "success");
         }
-      }));
-      contEl.querySelectorAll(".wiki-inline-link").forEach(btn => btn.addEventListener("click", () => {
-        navigateToWikiRef(btn.dataset.ref);
       }));
     }
 
@@ -3253,20 +3257,20 @@
         reader.onload = () => {
           try {
             applySyncedPayload(JSON.parse(reader.result), true);
-            renderPostTripPage();
-            showToast("已從雲端共享檔同步最新行程 ✨", "success");
+            showToast("雲端同步成功！行程與分帳已更新 ✨", "success");
           } catch (err) { showToast("檔案格式錯誤", "error"); }
         };
         reader.readAsText(file);
+        e.target.value = "";
       });
 
-      document.getElementById("btn-export-pdf").addEventListener("click", () => window.print());
+      document.getElementById("btn-export-pdf").addEventListener("click", () => { switchPage("itinerary"); setTimeout(() => window.print(), 250); });
       document.getElementById("btn-export-md").addEventListener("click", () => {
         ensureDefaultItinerary();
-        const it = appState.itinerary;
-        let md = `# ${it.destination} ${it.daysCount}日旅遊手札\n\n`;
-        it.days.forEach(d => { md += `## Day ${d.day}\n` + d.activities.map(a => `- **${a.time}** ${a.place} (${a.duration_minutes}分)`).join("\n") + "\n\n"; });
-        downloadFile(`tripnote-${it.destination}.md`, md, "text/markdown");
+        const itin = appState.itinerary;
+        const lines = [`# 旅途小本本：${itin.destination} ${itin.daysCount} 日遊`, ``];
+        itin.days.forEach(d => { lines.push(`## Day ${d.day}`); d.activities.forEach(a => lines.push(`- **${a.time} ${a.place}** (${a.duration_minutes}分 / ${formatCurrency(a.estimated_cost)})`)); lines.push(``); });
+        downloadFile(`tripnote-${itin.destination}.md`, lines.join("\n"), "text/markdown");
       });
     });
   </script>
