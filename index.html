@@ -2381,6 +2381,30 @@
       showToast(`找不到對應的 Wiki 頁面：${target}`, "info");
     }
 
+    function shouldHideSection(section) {
+      const heading = String(section?.heading || "").trim();
+      const content = String(section?.content || "").trim();
+
+      const hiddenHeadingPattern = /(供後續\s*Ingest|航空差異紀錄區|範例格式|爭議／變更紀錄)/i;
+      if (hiddenHeadingPattern.test(heading)) return true;
+
+      const cleaned = content
+        .replace(/^\s*[-*]\s*_?範例格式[:：].*$/gm, "")
+        .replace(/^\s*[-*]\s*_?（尚未填入紀錄）_?\s*$/gm, "")
+        .replace(/`[^`]*YYYY-MM-DD[^`]*`/g, "")
+        .trim();
+
+      return !cleaned;
+    }
+
+    function stripTemplateLines(text = "") {
+      return String(text)
+        .split("\n")
+        .filter((line) => !/範例格式[:：]|（尚未填入紀錄）|YYYY-MM-DD\s*\|\s*航空公司名稱/.test(line))
+        .join("\n")
+        .trim();
+    }
+
     function searchWikiQA(query) {
       const q = String(query || "").trim().toLowerCase();
       const resBox = document.getElementById("wiki-qa-result");
@@ -2394,14 +2418,19 @@
       const hits = [];
       getAllWikiGuides().forEach(g => {
         (g.sections || []).forEach(sec => {
-          const lines = String(sec.content || "").split("\n");
-          const matchedLines = lines.filter(l => l.toLowerCase().includes(q) || (sec.heading || "").toLowerCase().includes(q));
-          if (matchedLines.length > 0) {
+          if (shouldHideSection(sec)) return;
+          const cleanContent = stripTemplateLines(sec.content || "");
+          if (!cleanContent) return;
+          const lines = cleanContent.split("\n");
+          const headingMatch = (sec.heading || "").toLowerCase().includes(q);
+          const matchedLines = lines.filter(l => l.toLowerCase().includes(q));
+          if (matchedLines.length > 0 || headingMatch) {
+            const snippetLines = matchedLines.length > 0 ? matchedLines : lines;
             hits.push({
               guideId: g.id,
               guideTitle: g.title,
               heading: sec.heading || "",
-              snippet: matchedLines.slice(0, 3).map(l => l.replace(/^\s*-\s+\[[ xX]\]\s+/, "• ").trim()).join("\n")
+              snippet: snippetLines.slice(0, 3).map(l => l.replace(/^\s*-\s+\[[ xX]\]\s+/, "• ").trim()).join("\n")
             });
           }
         });
@@ -2468,7 +2497,11 @@
             </div>` : ""}
 
           <div class="${isOpen ? "" : "hidden"} px-4 pb-4 pt-2 border-t border-orange-100 space-y-2.5 bg-[#FFFDF8]">
-            ${(guide.sections || []).map(sec => `
+            ${(guide.sections || [])
+              .filter(sec => !shouldHideSection(sec))
+              .map(sec => ({ ...sec, content: stripTemplateLines(sec.content || "") }))
+              .filter(sec => sec.content.length > 0)
+              .map(sec => `
               <div class="space-y-1">
                 ${sec.heading ? `<h3 class="text-xs font-extrabold text-[#4E443E]">${renderWikiInline(sec.heading)}</h3>` : ""}
                 <div class="space-y-1">${renderWikiMarkdown(sec.content)}</div>
